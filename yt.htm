@@ -1,0 +1,23 @@
+<title>YT</title>
+
+<style>*{box-sizing:border-box}body{margin:0;display:flex;height:100vh;background:#0d1117;color:#e6edf3;font:14px monospace}#l,#w{width:50%;overflow:auto;padding:10px}#l{border-right:1px solid #006d32}input,button{background:#0e442944;color:#39d353;border:1px solid #006d32;border-radius:6px;font:inherit;padding:7px 9px}button{background:#238636;color:#fff;border-color:#39d353;cursor:pointer}a{display:block;color:#39d353;text-decoration:none;padding:8px 10px;background:#0e442944;border:1px solid #006d32;border-radius:6px;margin-bottom:6px;transition:.2s}a:hover{background:#26a64133;border-color:#39d353}small{color:#7d8590;float:right;margin-left:8px}#p{resize:both;overflow:hidden;width:240px;height:180px;background:#000;border:1px solid #006d32;border-radius:6px}</style>
+
+
+
+
+<div id=l><input id=q size=30 onkeydown="event.key=='Enter'&&s()"><button onclick=s()>Go</button> <select id=o onchange=d()><option value=0>Newest<option value=1>Oldest<option value=2>Longest<option value=3>Shortest<option value=4>A-Z</select><div id=r></div></div><div id=w><div id=p></div></div>
+<script src=https://www.youtube.com/iframe_api></script>
+<script>
+K='AIzaSyByui23tQxs0LWuGzrbPsWsItIZ4cB7Elw'
+u='https://www.googleapis.com/youtube/v3/'
+function t(x){a=/(\d+)H/.exec(x);b=/(\d+)M/.exec(x);c=/(\d+)S/.exec(x);return(a?a[1]*3600:0)+(b?b[1]*60:0)+(c?+c[1]:0)}
+async function s(){
+j=await(await fetch(u+'search?part=snippet&type=video&order=date&maxResults=50&fields=items(id/videoId,snippet(title,publishedAt))&key='+K+'&q='+encodeURIComponent(q.value))).json()
+if(!j.items)return r.innerText=j.error.message
+m={};(await(await fetch(u+'videos?part=contentDetails&fields=items(id,contentDetails/duration)&key='+K+'&id='+j.items.map(i=>i.id.videoId))).json()).items.map(i=>m[i.id]=t(i.contentDetails.duration))
+R=j.items.map(i=>({i:i.id.videoId,t:i.snippet.title,d:new Date(i.snippet.publishedAt),n:m[i.id.videoId]||0}));d()}
+function d(){
+R.sort((x,y)=>[y.d-x.d,x.d-y.d,y.n-x.n,x.n-y.n,x.t.localeCompare(y.t)][o.value])
+r.innerHTML=R.map(i=>'<a href=# onclick="v(\''+i.i+'\')"><small>'+(i.n/60|0)+':'+('0'+i.n%60).slice(-2)+' &nbsp; '+i.d.toLocaleString()+'</small>'+i.t+'</a>').join('')}
+function v(i){p.innerHTML='<div id=y></div>';new YT.Player('y',{width:'100%',height:'100%',videoId:i,playerVars:{autoplay:1},events:{onReady:e=>e.target.setPlaybackQuality('tiny'),onStateChange:e=>e.data==1&&e.target.setPlaybackQuality('tiny')}})}
+</script>

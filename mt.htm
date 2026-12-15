@@ -1,0 +1,100 @@
+<meta charset=utf-8><meta name=viewport content="width=device-width">
+
+<style>*{box-sizing:border-box}body{background:#0d1117;color:#e6edf3;font:15px monospace;margin:10px}select,button,input,textarea{background:#0e442944;color:#39d353;border:1px solid #006d32;border-radius:6px;font:inherit;padding:8px;margin:2px}button{background:#238636;color:#fff;border-color:#39d353;cursor:pointer}button:hover:not(:disabled){background:#2ea043}button:disabled{opacity:.4}#o:empty,#r:empty,#ad:empty,#ch:empty{display:none}textarea{width:100%;height:120px}#bx{height:55vh;overflow-y:auto;border:1px solid #006d32;border-radius:8px;padding:8px;margin:6px 0;display:flex;flex-direction:column;gap:6px}.ms{max-width:78%;padding:8px 10px;border-radius:8px;word-wrap:break-word}.me{align-self:flex-end;background:#0e4429;color:#39d353;border:1px solid #26a641}.th{align-self:flex-start;background:#161b22;color:#e6edf3;border:1px solid #30363d}</style>
+
+
+<div id=ch></div>
+<div id=mn>
+<div id=ad></div>
+<input id=x autocomplete=off placeholder='Paste previous ID..' oninput="c.disabled=!x.value.trim()"><button id=c onclick=ld() disabled>Continue</button> <b id=m></b>
+<div id=r></div><hr>
+<input id=n autocomplete=off placeholder=Nickname maxlength=20 oninput=up()>
+<input id=d inputmode=numeric autocomplete=off placeholder=DOB(10101995) oninput=up()>
+<input id=g autocomplete=off placeholder=Gender(m/f) size=6 oninput=up()>
+<input id=p inputmode=numeric autocomplete=off placeholder=Phone oninput=up()>
+<div id=f></div><button id=v onclick=pv()>Prev</button><button id=b onclick=nx()>Next</button> <button id=o onclick="navigator.clipboard.writeText(I);this.textContent='Copied! ✓'"></button>
+</div>
+<script>
+var Q=`
+Dealbreaker priority?Dishonesty,Disrespect,Laziness,Anger issues
+Family closeness?Very close,Balanced,Independent
+Living preference?Joint family,Nuclear,Solo apartment
+Kids future?Want kids,Maybe later,No kids,Undecided
+Money habit?Strict saver,Balanced,Impulsive spender,Invest everything
+Career vs life?Work to live,Live to work,Strict 50-50
+Trust level?Trust easily,Takes time,Verify everything
+Jealousy?Never jealous,Slightly protective,Possessive
+Past relationships?Open book,Need-to-know,Leave in past
+Forgiveness?Forgive & forget,Forgive never forget,Hold grudges
+Argument style?Talk it out now,Cool down first,Avoid conflict,Apologize fast
+Apology style?Say sorry directly,Show through actions,Buy food,Silent treatment
+Risk appetite?Play safe,Calculated risk,All in
+Love language?Quality time,Words,Physical touch,Acts of service,Gifts
+Decision making?Pure logic,Gut feeling,Ask friends,Overthink
+Stress relief?Sleep,Workout,Eat food,Talk to someone,Stay alone
+Social battery?Recharges with people,Drains fast,Ambivert
+Cleanliness?Spotless,Organized mess,Chaotic,Clean when guests come
+Punctuality?Always early,On time,5 mins late,Fashionably late
+Fitness focus?Gym daily,Home workout,Sports,Just walking,Zero
+Cooking skill?Master chef,Basic survival,Can boil water,Never cook
+Spice level?Mild,Medium,Extra spicy,No spice
+Sweet tooth?Love desserts,Occasionally,Avoid sugar
+Sleep style?Early bird,Night owl,Random
+Wake up early?Always,Sometimes,Never
+Daily walk?Yes,No
+Eat home food?Always,Mostly,Half,Rarely,Never,Only outside
+Crowd comfort?Love crowds,Small group,One-on-one,Solo
+Gifts preference?Handmade,Useful things,Experiences,Surprises,Cash
+Reply speed?Instant,Within hour,Next day,Depends on mood
+Text or call?Text only,Voice notes,Direct call,Video call
+Plan or spontaneous?Strict planner,Rough idea,Purely spontaneous
+Screen time?Minimal,Moderate,Scroll addict,Work only
+Books or reels?Books,Short reels,Podcasts,YouTube
+Humor style?Sarcastic,Silly puns,Dark humor,Wholesome
+Travel style?Mountains,Beaches,Cities,Villages
+Weekend mood?Stay home,Road trip,Party out,Movie marathon
+Life pace?Fast hustle,Slow peaceful,Waves of both
+Shopping style?In and out fast,Window shop hours,Online only
+Rainy day?Sleep in,Hot tea & snacks,Go get wet,Long drive
+Weather choice?Cool breeze,Warm sun,Heavy monsoon,Winter chill
+Music taste?Melody,Mass beats,Lo-fi,Old classics,Silence
+Movie pick?Thriller,Comedy,Romance,Action,Sci-fi
+Pet person?Cat,Dog,Rabbit,Birds,None
+Comfort food?Rice,Chapati,Fast food,Sweets
+Tea style?Strong milk tea,Black tea,Green tea,No tea
+Morning fuel?Tea,Coffee,Water,Juice,Nothing
+Favorite ride?Car,Bike,Public transit,Walk
+Vibe color?Red,Green,Blue,Black,Yellow
+Phone battery?Always 100%,Lives on 10%,Charge when dead
+`.trim().split('\n').map(l=>{l=l.split('?');return[l[0]+'?',l[1].split(',')]}),A=[],P=0,L=0,I='',Gr=[25,50,100],B='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',TM,WS,RM,ME,TL=0,TT,ST=21*3600+50*60,EN=22*3600+19*60;
+w=i=>Q[i][1].length.toString(2).length;
+cl=s=>s.replace(/\D/g,'');
+bn=(v,k)=>BigInt(v).toString(2).padStart(k,0).slice(-k);
+b62=s=>{var v=BigInt('0b1'+s),r='',z=BigInt(0),m=BigInt(62);for(;v>z;v/=m)r=B[Number(v%m)]+r;return r};
+f62=s=>{var v=BigInt(0),m=BigInt(62);for(var c of s)v=v*m+BigInt(B.indexOf(c));return v.toString(2).slice(1)};
+N=k=>Math.ceil(Q.length*Gr[k]/100);
+gp=c=>{for(var k=Gr.length;k--;)if(c>=N(k))return k;return-1};
+cn=T=>{var i=T.findIndex(v=>!v);return i<0?T.length:i};
+ag=D=>{D=(D+'').padStart(8,0);var a=+D.slice(0,2),m=+D.slice(2,4),y=+D.slice(4),t=new Date(),Y=t.getFullYear(),M=t.getMonth()+1;return a<1||a>31||m<1||m>12||y<1900||y>Y?-1:Y-y-(M<m||M==m&&t.getDate()<a?1:0)};
+ok=()=>n.value.trim()&&cl(d.value).length==8&&ag(cl(d.value))>=0&&/^[mf]/i.test(g.value.trim())&&cl(p.value).length>9&&cl(p.value).length<13;
+function id(){var u=new TextEncoder().encode(n.value.trim()),D=bn(cl(d.value),28),H=bn(cl(p.value),40),G=g.value.trim().toLowerCase(),s=bn(u.length,8)+[...u].map(x=>bn(x,8)).join('')+D+bn(G.charCodeAt(0),8)+H+bn(L,10);for(var i=0;i<L;i++)s+=bn(A[i]|0,w(i));return b62(s)}
+function dec(z){if(!/^[0-9A-Za-z]{8,}$/.test(z))return 0;var s=f62(z),k=0,rd=l=>{if(k+l>s.length)throw 0;var v=parseInt(s.slice(k,k+l),2);k+=l;return v},rb=l=>{if(k+l>s.length)throw 0;var v=BigInt('0b'+s.slice(k,k+l))+'';k+=l;return v};try{var nl=rd(8),u=new Uint8Array(nl);for(var i=0;i<nl;i++)u[i]=rd(8);var nm=new TextDecoder().decode(u),D=rb(28),G=String.fromCharCode(rd(8)),H=rb(40),qn=rd(10),T=[];if(!nl||qn>Q.length||!/[mf]/.test(G))throw 0;for(var i=0;i<qn;i++){var W=w(i),val=rd(W);if(val>Q[i][1].length)throw 0;T[i]=val}if(k!=s.length)throw 0;return{nm,D,G,H,T}}catch(e){return 0}}
+ck=()=>{var a=P*6;v.disabled=!P;b.disabled=(P+1)*6>=Q.length||!ok()||Q.slice(a,a+6).some((_,j)=>!A[a+j])};
+function R(){var a=P*6;f.innerHTML=Q.slice(a,a+6).map((y,j)=>'<p>'+(a+j+1)+'. '+y[0]+'<select onchange="A['+(a+j)+']=+this.value;up()"><option value=0>-'+y[1].map((c,k)=>'<option value='+(k+1)+(A[a+j]==k+1?' selected':'')+'>'+c).join('')+'</select>').join('');o.textContent=I;ck()}
+pv=()=>{if(P>0){P--;R()}};
+nx=()=>{if(!b.disabled){P++;L=Math.max(L,Math.min(Q.length,(P+1)*6));up();R()}};
+up=()=>{L=Math.max(L,Math.min(Q.length,(P+1)*6));I=ok()?id():'';o.textContent=I;ck()};
+ist=()=>{var x=new Date(Date.now()+19800000);return{d:x.toISOString().slice(0,10),s:x.getUTCHours()*3600+x.getUTCMinutes()*60+x.getUTCSeconds()}};
+rk=(a,b)=>b62([...new TextEncoder().encode([a,b].sort().join('|')+'|'+ist().d)].map(x=>bn(x,8)).join('')).slice(0,24);
+sc=(all,g,age,ans,q)=>all.filter(a=>a[2]!=g&&a[4]==2&&Math.abs(a[3]-age)<=8).map(a=>{var s=0,i=0;for(;i<q;i++)s+=parseInt(a[5][i],36)==ans[i];return[a,Math.round(s*100/q)]}).sort((a,b)=>b[1]-a[1]);
+async function mt(u){clearInterval(TM);var c=cn(u.T),k=gp(c),e=ag(u.D),h='<p>';if(e<18)return r.innerHTML=h+'Matches are for age 18+ only.';if(k<0)return r.innerHTML=h+'Answered '+c+' of '+Q.length+'. Answer '+(N(0)-c)+' more to join the '+Gr[0]+'% group and see your Top 3.';h+='Group '+Gr[k]+'% ('+c+' of '+Q.length+' answered).'+(k<Gr.length-1?' Answer '+(N(k+1)-c)+' more to reach '+Gr[k+1]+'%.':'');try{var q=N(k),all=(await(await fetch('p.txt?t='+Date.now(),{cache:'no-store'})).text()).trim().split('\n').map(l=>l.split('.')).filter(a=>a.length==6),ls=all.filter(a=>a[2]!=u.G&&a[4]==k&&Math.abs(a[3]-e)<=8).map(a=>{var s=0,i=0;for(;i<q;i++)s+=parseInt(a[5][i],36)==u.T[i];return[a,Math.round(s*100/q)]}).sort((a,b)=>b[1]-a[1]).slice(0,3);r.innerHTML=h+(ls.length?ls.map((y,i)=>'<br>#'+(i+1)+' '+y[0][1].replace(/[<>&]/g,'')+' (******'+y[0][0]+') - <b>'+y[1]+'% Match</b>').join('')+'<div id=cw></div>':'<br>No matches in your group yet. Check back Friday!');if(k==2&&ls.length){var p1=ls[0][0],rev=sc(all,p1[2],+p1[3],p1[5].split('').map(v=>parseInt(v,36)),q),myS=u.H.slice(-4)+':'+u.nm.replace(/\./g,'')+':'+e,pS=p1[0]+':'+p1[1]+':'+p1[3];if(rev.length&&rev[0][0][0]==u.H.slice(-4)&&rev[0][0][1]==u.nm.replace(/\./g,'')){var tck=()=>{var t=ist().s,cw=document.getElementById('cw');if(!cw)return;if(t>=ST&&t<EN){var rm=EN-t;cw.innerHTML='<p><button onclick="opn(\''+rk(myS,pS)+'\',\''+p1[1].replace(/['"\\<>]/g,'')+'\',\''+myS+'\')">Enter 1-on-1 Chat ('+Math.floor(rm/60)+':'+String(rm%60).padStart(2,0)+' left)</button>'}else{var df=t<ST?ST-t:86400-t+ST,hh=Math.floor(df/3600),mm=Math.floor((df%3600)/60),ss=df%60;cw.innerHTML='<p><small>Mutual #1 Unlocked! 1-on-1 Chat opens daily <b>9:50 PM – 10:19 PM IST</b> (Starts in '+String(hh).padStart(2,0)+':'+String(mm).padStart(2,0)+':'+String(ss).padStart(2,0)+')</small>'}};tck();TM=setInterval(tck,1000)}else{document.getElementById('cw').innerHTML='<p><small>1-on-1 Chat requires mutual #1. Review your choices deeply before the next question drop!</small>'}}}catch(z){r.innerHTML=h+'<br>p.txt not uploaded yet.'}}
+function opn(room,pname,me){clearInterval(TM);RM=room;ME=me;TL=0;mn.style.display='none';ch.innerHTML='<div><b>1-on-1 Ephemeral Chat: '+pname+'</b> &bull; <b id=ct></b></div><small>Never share phone numbers, social IDs, or personal info. Everything vanishes permanently when timer hits 00:00.</small><div id=bx></div><small id=tp style="display:block;height:18px;color:#8ab"></small><input id=mi autocomplete=off placeholder="Say something..." style="width:70%" oninput="typ()" onkeydown="if(event.key==\'Enter\')snd()"><button onclick=snd()>Send</button> <button onclick=cls(0)>Leave</button>';WS=new WebSocket('wss://ntfy.sh/m1v1_'+room+'/ws');WS.onmessage=e=>{var d=JSON.parse(e.data);if(d.event=='message'&&d.message){var ix=d.message.indexOf('|'),who=d.message.slice(0,ix),txt=d.message.slice(ix+1),tp=document.getElementById('tp');if(who!=ME){if(txt=='~'){if(tp)tp.textContent=pname+' is typing...';clearTimeout(TT);TT=setTimeout(()=>{if(tp)tp.textContent=''},2500)}else if(txt=='_'){clearTimeout(TT);if(tp)tp.textContent=''}else{clearTimeout(TT);if(tp)tp.textContent='';addM(txt,0)}}}};TM=setInterval(()=>{var t=ist().s;if(t<ST||t>=EN)return cls(1);var rm=EN-t,ct=document.getElementById('ct');if(ct)ct.textContent=Math.floor(rm/60)+':'+String(rm%60).padStart(2,0)},500)}
+function typ(){var mi=document.getElementById('mi');if(!mi||!RM)return;if(!mi.value){TL=0;fetch('https://ntfy.sh/m1v1_'+RM,{method:'POST',body:ME+'|_'});return}var now=Date.now();if(now-TL>1800){TL=now;fetch('https://ntfy.sh/m1v1_'+RM,{method:'POST',body:ME+'|~'})}}
+function addM(t,self){var bx=document.getElementById('bx');if(!bx)return;var dv=document.createElement('div');dv.className='ms '+(self?'me':'th');dv.textContent=t;bx.appendChild(dv);bx.scrollTop=bx.scrollHeight}
+function snd(){var mi=document.getElementById('mi'),t=mi.value.trim();if(!t||!RM)return;TL=0;mi.value='';addM(t,1);fetch('https://ntfy.sh/m1v1_'+RM,{method:'POST',body:ME+'|'+t})}
+function cls(exp){clearInterval(TM);clearTimeout(TT);if(WS){WS.close();WS=null}RM='';ch.innerHTML='';mn.style.display='block';if(exp)alert('Session ended. All messages have vanished.')}
+ld=()=>{var u=dec(x.value.trim());if(!u)return r.innerHTML='',m.textContent='Wrong ID, Check Again';n.value=u.nm;d.value=u.D.padStart(8,0);g.value=u.G;p.value=u.H;m.textContent='Welcome back, '+u.nm+'!';A=u.T;L=u.T.length;var y=u.T.findIndex(v=>!v);P=Math.min((y<0?L:y)/6|0,(Q.length-1)/6|0);up();R();mt(u)};
+if(location.search=='?admin')ad.innerHTML='<b>Thursday Admin Pool Generator</b><textarea id=wa placeholder="Paste all WhatsApp messages/IDs here..."></textarea><button onclick=gen()>Generate p.txt</button> <button id=cp onclick="navigator.clipboard.writeText(pt.value);this.textContent=\'Copied! ✓\'" hidden>Copy p.txt</button><textarea id=pt readonly hidden></textarea><hr>';
+gen=()=>{var sn={},out=[];(wa.value.match(/[0-9A-Za-z]{12,}/g)||[]).reverse().map(t=>{var u=dec(t);if(!u)return;var k=gp(cn(u.T)),e=ag(u.D);if(k<0||e<18||sn[u.H])return;sn[u.H]=1;out.push(u.H.slice(-4)+'.'+u.nm.replace(/\./g,'')+'.'+u.G+'.'+e+'.'+k+'.'+u.T.slice(0,N(k)).map(v=>v.toString(36)).join(''))});pt.value=out.join('\n');pt.hidden=cp.hidden=!out.length;if(!out.length)alert('No eligible IDs found!')};
+R();
+</script>

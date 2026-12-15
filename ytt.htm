@@ -1,0 +1,23 @@
+﻿<title>News</title><style>body{margin:0;display:flex;height:100vh;background:#111;color:#ddd;font:15px sans-serif}#l,#w{width:50%;box-sizing:border-box;overflow:auto;padding:8px}a{display:block;color:#9cf;text-decoration:none;padding:7px 9px;background:#1b1b1b;border-radius:6px;margin-bottom:4px}a:hover{background:#2a3a4a}small{color:#888;float:right;margin-left:8px}#p{resize:both;overflow:hidden;width:240px;height:180px;background:#000}</style>
+<div id=l><button onclick=s()>Refresh</button> <select id=o onchange=d()><option value=0>Newest<option value=1>Oldest<option value=2>Longest<option value=3>Shortest<option value=4>A-Z</select><div id=r></div></div><div id=w><div id=p></div></div>
+<script src=https://www.youtube.com/iframe_api></script>
+<script>
+K='AIzaSyByui23tQxs0LWuGzrbPsWsItIZ4cB7Elw'
+N=['Marunadan Malayalee','Marunadan Exclusive','Marunadan Daily','Asianet News']
+u='https://www.googleapis.com/youtube/v3/'
+function t(x){a=/(\d+)H/.exec(x);b=/(\d+)M/.exec(x);c=/(\d+)S/.exec(x);return(a?a[1]*3600:0)+(b?b[1]*60:0)+(c?+c[1]:0)}
+function g(x){return fetch(u+x+'&key='+K).then(y=>y.json()).then(y=>y.error?Promise.reject(y.error.message):y)}
+async function s(){try{
+r.innerText='...'
+C=JSON.parse(localStorage.c||'{}')
+for(n of N)if(!C[n])C[n]=/^UC\S{22}$/.test(n)?n:(await g('search?part=snippet&type=channel&maxResults=1&fields=items/id/channelId&q='+encodeURIComponent(n))).items[0].id.channelId
+localStorage.c=JSON.stringify(C)
+A=await Promise.all(N.map(n=>g('playlistItems?part=contentDetails&maxResults='+(50/N.length|0)+'&fields=items/contentDetails/videoId&playlistId=UU'+C[n].slice(2))))
+V=await g('videos?part=snippet,contentDetails&fields=items(id,snippet(title,publishedAt,channelTitle,liveBroadcastContent),contentDetails/duration)&id='+[].concat(...A.map(x=>x.items.map(y=>y.contentDetails.videoId))))
+R=V.items.filter(x=>x.snippet.liveBroadcastContent=='none').map(x=>({i:x.id,t:x.snippet.title,c:x.snippet.channelTitle,d:new Date(x.snippet.publishedAt),n:t(x.contentDetails.duration)}));d()}catch(e){r.innerText=e}}
+function d(){
+R.sort((x,y)=>[y.d-x.d,x.d-y.d,y.n-x.n,x.n-y.n,x.t.localeCompare(y.t)][o.value])
+r.innerHTML=R.map(i=>'<a href=# onclick="v(\''+i.i+'\')"><small>'+i.c+' &nbsp; '+(i.n/60|0)+':'+('0'+i.n%60).slice(-2)+' &nbsp; '+i.d.toLocaleString()+'</small>'+i.t+'</a>').join('')}
+function v(i){p.innerHTML='<div id=y></div>';new YT.Player('y',{width:'100%',height:'100%',videoId:i,playerVars:{autoplay:1},events:{onReady:e=>e.target.setPlaybackQuality('tiny'),onStateChange:e=>e.data==1&&e.target.setPlaybackQuality('tiny')}})}
+s()
+</script>

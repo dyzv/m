@@ -1,115 +1,48 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>dyysko</title>
+﻿<meta name=viewport content="width=device-width"><title>Hub</title>
+
 
 <style>
-html,body{margin:0;padding:0;font-family:Arial}
-#v{width:75vw;height:55vh;background:#000;display:block;margin:8vh auto 15px}
-audio{display:block;width:75vw;max-width:900px;margin:auto}
-#info{margin:50px 10px;font-size:12px;line-height:1.7}
+*{box-sizing:border-box}
+body{margin:0;background:#111;color:#9cf;font:15px monospace;padding:7vh 18px}
+h1{font-size:clamp(34px,9vw,64px);margin:0;background:linear-gradient(90deg,#9cf,#f9c,#9cf);background-size:200%;-webkit-background-clip:text;color:transparent;animation:s 6s linear infinite}
+p{opacity:.6;margin:6px 0 30px}
+#g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:760px}
+a{position:relative;overflow:hidden;background:#1b1b1b;color:#9cf;text-decoration:none;padding:18px;border:1px solid #2a2a2a;border-radius:10px;opacity:0;animation:f .5s forwards;transition:.2s}
+a:before{content:"";position:absolute;inset:0;background:radial-gradient(120px at var(--x,50%) var(--y,50%),#9cf3,transparent);opacity:0;transition:.2s}
+a:hover{border-color:#9cf;transform:translateY(-3px)}a:hover:before{opacity:1}
+b{display:block;font-size:34px;letter-spacing:-2px;position:relative}
+small{opacity:.55;position:relative}
+@keyframes f{to{opacity:1}}@keyframes s{to{background-position:200%}}
+audio{display:block;margin-top:30px}pre{opacity:.6;white-space:pre-wrap;margin-top:20px}
 </style>
-</head>
 
-<body>
 
-<audio id="a" controls crossorigin="anonymous"
-src="https://raw.githubusercontent.com/dyzv/m/refs/heads/main/m.mp3"></audio>
-
-<canvas id="v"></canvas>
-
-<div id="info">
-Time: <span id="clock"></span><br>
-Modified: <span id="modified"></span><br>
-Screen: <span id="screen"></span><br>
-Browser: <span id="browser"></span><br>
-OS: <span id="os"></span><br>
-Language: <span id="lang"></span><br>
-Online: <span id="online"></span><br>
-URL: <span id="url"></span><br>
-Repo: dyzv / m<br>
-IP: <span id="ip">...</span>
-</div>
+<h1>Athens Hub</h1><p>small tools. no ads. no accounts.</p>
+<div id=g></div>
+<audio controls src=https://raw.githubusercontent.com/dyzv/m/refs/heads/main/m.mp3></audio><pre id=i></pre>
 
 <script>
+[["mty","Friday Match","find the one, by fate"],
+["pl","Player","your songs, 20-band EQ"],
+["eq","Equalizer","see the sound"],
+["rd","Radio","tune in"],
+["jb","Jobs portal","local statewide vacancies"],
+["yt","YouTube Lite","text search, 144p"],
+["ytt","Yt Selected","Latest News, Trending"],
+["lk","Links","what people open"],
+["ct","Circuit","text to diagram"]]
+.map((t,i)=>g.innerHTML+=`<a href=${t[0]}.htm style=animation-delay:${i*.07}s><b>${t[0]}</b>${t[1]}<br><small>${t[2]}</small></a>`);
+onmousemove=e=>document.querySelectorAll("a").forEach(a=>{r=a.getBoundingClientRect();a.style.setProperty("--x",e.clientX-r.left+"px");a.style.setProperty("--y",e.clientY-r.top+"px")})
 
-let c=v,x=c.getContext("2d"),p=[],N;
-
-a.onplay=()=>{
-
-if(N)return;
-
-let C=new AudioContext(),
-n=C.createAnalyser();
-
-n.fftSize=128;
-
-C.createMediaElementSource(a).connect(n);
-n.connect(C.destination);
-
-let d=new Uint8Array(n.frequencyBinCount);
-
-p=d.map(()=>0);
-N=1;
-
-function draw(){
-
-requestAnimationFrame(draw);
-n.getByteFrequencyData(d);
-
-c.width=c.clientWidth;
-c.height=c.clientHeight;
-
-x.clearRect(0,0,c.width,c.height);
-
-d.forEach((z,i)=>{
-
-let h=z/255*c.height;
-
-p[i]=Math.max(p[i]-.8,h);
-
-x.fillStyle="#fff";
-
-x.fillRect(
-i*c.width/d.length,
-c.height-h,
-c.width/d.length-2,
-h
-);
-
-x.fillRect(
-i*c.width/d.length,
-c.height-p[i]-3,
-c.width/d.length-2,
-3
-);
-
-});
-
-}
-
-draw();
-
-};
-
-clock.innerHTML=new Date();
-setInterval(()=>clock.innerHTML=new Date(),1000);
-
-modified.innerHTML=document.lastModified;
-screen.innerHTML=screen.width+" x "+screen.height;
-browser.innerHTML=navigator.userAgent;
-os.innerHTML=navigator.platform;
-lang.innerHTML=navigator.language;
-online.innerHTML=navigator.onLine?"Online":"Offline";
-url.innerHTML=location.href;
-
-fetch("https://api.ipify.org?format=json")
-.then(r=>r.json())
-.then(r=>ip.innerHTML=r.ip);
-
+n=navigator;ip="...";fetch("https://api.ipify.org").then(r=>r.text()).then(x=>ip=x);
+setInterval(_=>i.textContent=`Time: ${new Date}
+Modified: ${document.lastModified}
+Screen: ${screen.width}x${screen.height}
+Browser: ${n.userAgent}
+OS: ${n.platform}
+Language: ${n.language}
+Online: ${n.onLine}
+URL: ${location.href}
+Repo: dyzv / m
+IP: ${ip}`,1e3)
 </script>
-
-</body>
-</html>
