@@ -1,25 +1,26 @@
 ﻿<meta name=viewport content="width=device-width"><title>Hub</title>
-
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#111;color:#9cf;font:15px monospace;padding:7vh 18px}
 h1{font-size:clamp(34px,9vw,64px);margin:0;background:linear-gradient(90deg,#9cf,#f9c,#9cf);background-size:200%;-webkit-background-clip:text;color:transparent;animation:s 6s linear infinite}
 p{opacity:.6;margin:6px 0 30px}
-#g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:760px}
+#g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 a{position:relative;overflow:hidden;background:#1b1b1b;color:#9cf;text-decoration:none;padding:18px;border:1px solid #2a2a2a;border-radius:10px;opacity:0;animation:f .5s forwards;transition:.2s}
 a:before{content:"";position:absolute;inset:0;background:radial-gradient(120px at var(--x,50%) var(--y,50%),#9cf3,transparent);opacity:0;transition:.2s}
 a:hover{border-color:#9cf;transform:translateY(-3px)}a:hover:before{opacity:1}
 b{display:block;font-size:34px;letter-spacing:-2px;position:relative}
 small{opacity:.55;position:relative}
+canvas,pre{display:block;width:100%;margin:12px 0 0;background:#1b1b1b;border:1px solid #2a2a2a;border-radius:10px}
+canvas{height:90px;cursor:pointer}
+pre{opacity:.6;white-space:pre-wrap;word-break:break-all;padding:18px}
 @keyframes f{to{opacity:1}}@keyframes s{to{background-position:200%}}
-audio{display:block;margin-top:30px}pre{opacity:.6;white-space:pre-wrap;margin-top:20px}
+hr{border:0;border-top:1px solid #2a2a2a;margin:20px 0}
 </style>
-
 
 <h1>Athens Hub</h1><p>small tools. no ads. no accounts.</p>
 <div id=g></div>
-<audio controls src=https://raw.githubusercontent.com/dyzv/m/refs/heads/main/m.mp3></audio><pre id=i></pre>
+<hr>User Submissions
+<audio id=a crossorigin=anonymous src=https://raw.githubusercontent.com/dyzv/m/refs/heads/main/m.mp3></audio><canvas id=c></canvas><pre id=i></pre>
 
 <script>
 [["mty","Friday Match","find the one, by fate"],
@@ -33,6 +34,10 @@ audio{display:block;margin-top:30px}pre{opacity:.6;white-space:pre-wrap;margin-t
 ["ct","Circuit","text to diagram"]]
 .map((t,i)=>g.innerHTML+=`<a href=${t[0]}.htm style=animation-delay:${i*.07}s><b>${t[0]}</b>${t[1]}<br><small>${t[2]}</small></a>`);
 onmousemove=e=>document.querySelectorAll("a").forEach(a=>{r=a.getBoundingClientRect();a.style.setProperty("--x",e.clientX-r.left+"px");a.style.setProperty("--y",e.clientY-r.top+"px")})
+
+q=0;d=new Uint8Array(32);k=c.getContext("2d");k.fillStyle="#9cf";
+(function f(){q&&q.getByteFrequencyData(d);k.clearRect(0,0,300,150);for(j=0;j<32;j++)k.fillRect(j*9.4,150,8,-d[j]/2-2);k.fillRect(0,0,a.currentTime/a.duration*300,3);requestAnimationFrame(f)})();
+c.onclick=_=>{if(!q){x=new AudioContext;q=x.createAnalyser();q.fftSize=64;x.createMediaElementSource(a).connect(q);q.connect(x.destination)}a.paused?a.play():a.pause()}
 
 n=navigator;ip="...";fetch("https://api.ipify.org").then(r=>r.text()).then(x=>ip=x);
 setInterval(_=>i.textContent=`Time: ${new Date}
